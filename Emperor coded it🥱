@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My First Accessible Web Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background-color: #4a6fa5;
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+        
+        p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 12px 24px;
+            background-color: #4a6fa5;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s, transform 0.2s;
+            flex: 1;
+            min-width: 150px;
+        }
+        
+        button:hover, button:focus {
+            background-color: #3a5a80;
+            transform: translateY(-2px);
+            outline: 2px solid #ffcc00;
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .share-section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .share-link {
+            display: block;
+            margin: 15px 0;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            word-break: break-all;
+            font-family: monospace;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Hello, World!</h1>
+        <p class="subtitle">My First Accessible Web Page</p>
+    </header>
+    
+    <main class="content">
+        <p>This is my first webpage made on my Android POP 7 👍</p>
+        <p>I've updated it to be more accessible for everyone, including people using screen readers and keyboard navigation.</p>
+        
+        <div class="button-container">
+            <button onclick="sayHello()" aria-label="Click to receive a welcome message">
+                Click Me for a Welcome
+            </button>
+            
+            <button onclick="showDate()" aria-label="Click to see today's date">
+                Show Today's Date
+            </button>
+            
+            <button onclick="changeTheme()" aria-label="Click to toggle dark mode">
+                Toggle Dark Mode
+            </button>
+        </div>
+    </main>
+    
+    <section class="share-section">
+        <h2>Share This Page</h2>
+        <p>Copy the link below to share this page with others:</p>
+        <div class="share-link" id="page-link">https://example.com/my-first-webpage</div>
+        <button onclick="copyLink()" aria-label="Copy page link to clipboard">
+            Copy Link
+        </button>
+    </section>
+    
+    <footer>
+        <p>Created with accessibility in mind &bull; 2025</p>
+    </footer>
+
+    <script>
+        function sayHello() {
+            alert("Welcome to web development, Idris!");
+        }
+        
+        function showDate() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            alert("Today is " + now.toLocaleDateString('en-US', options));
+        }
+        
+        function changeTheme() {
+            document.body.classList.toggle('dark-mode');
+            
+            // Add dark mode styles dynamically
+            if (document.body.classList.contains('dark-mode')) {
+                document.body.style.backgroundColor = '#222';
+                document.body.style.color = '#f0f0f0';
+                document.querySelector('header').style.backgroundColor = '#333';
+                document.querySelectorAll('.content, .share-section').forEach(el => {
+                    el.style.backgroundColor = '#444';
+                    el.style.color = '#f0f0f0';
+                });
+            } else {
+                document.body.style.backgroundColor = '#f5f5f5';
+                document.body.style.color = '#333';
+                document.querySelector('header').style.backgroundColor = '#4a6fa5';
+                document.querySelectorAll('.content, .share-section').forEach(el => {
+                    el.style.backgroundColor = 'white';
+                    el.style.color = '#333';
+                });
+            }
+        }
+        
+        function copyLink() {
+            const linkText = document.getElementById('page-link').textContent;
+            navigator.clipboard.writeText(linkText).then(() => {
+                alert("Link copied to clipboard!");
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                alert("Failed to copy link. Please select and copy it manually.");
+            });
+        }
+        
+        // Add keyboard navigation support
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Enter' || event.key === ' ') {
+                if (document.activeElement.tagName === 'BUTTON') {
+                    document.activeElement.click();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
